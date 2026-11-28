@@ -44,3 +44,7 @@ format:
 {{< include ../../../assets/_download-buttons.qmd >}}
 
 {{< include ../../../assets/_pdf-viewer.qmd >}}
+
+## Related Presentations
+
+{{< video src="https://youtu.be/v-rEpGv0RQw" >}}

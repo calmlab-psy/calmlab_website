@@ -1,0 +1,14 @@
+---
+title: Psychonomics 2026
+date: 2026-11-20
+categories: [Team]
+description: Dr. Tsukahara gave a talk at Psychonomics on "Two aspects of individual differences in attention control." View a recording of the talk here.
+image: psynom-logo.png
+page: ""
+link: ""
+draft: false
+---
+
+::: {style="text-align: center;"}
+{{< video src="https://youtu.be/v-rEpGv0RQw" >}}
+:::
