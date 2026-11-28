@@ -22,9 +22,11 @@ listing:
     sort: "order asc"
 
   - id: team-news
-    contents: ../news/*/*/index.qmd
+    contents: "../news/[0-9][0-9][0-9][0-9]/*/index.qmd"
     sort: "date desc"
-    template: ../assets/listings/news-listing-grid-notags.ejs.md
+    template: ../assets/listings/news-listing-grid.ejs.md
+    template-params:
+      showFilters: false
     fields: [title, date, description, path]
     include:
       categories: "Team"
@@ -32,19 +34,7 @@ listing:
       draft: true
 ---
 
-::: {.page-header}
-
-::: {.header-text}
-::: {.header-title}
-TEAM
-:::
-
-::: {.header-subtitle}
-Meat the CALM Lab team.
-:::
-:::
-
-:::
+{{< page-header "Meat the CALM Lab team." >}}
 
 ::: {#pi}
 :::

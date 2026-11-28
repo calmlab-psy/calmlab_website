@@ -16,17 +16,7 @@ listing:
       draft: true
 ---
 
-::: {.page-header}
-::: {.header-text}
-::: {.header-title}
-PUBLICATIONS
-:::
-
-::: {.header-subtitle}
-Peer-reviewed articles, chapters, and related scholarly work.
-:::
-:::
-:::
+{{< page-header "Peer-reviewed articles, chapters, and related scholarly work." >}}
 
 <a href="/research.qmd" class="link-cta">View Publications by Research Area →</a>
 

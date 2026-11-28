@@ -113,7 +113,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
-  <div id="quarto-announcement" data-announcement-id="820a628a484c61bff9a21f0c22565c0d" class="alert alert-primary hidden"><div class="quarto-announcement-content">
+  <div id="quarto-announcement" data-announcement-id="3c5f6910ef8a462e0cc6ef555dfa4b7c" class="alert alert-primary hidden"><div class="quarto-announcement-content">
 <p><strong>Announcement</strong> - We are recruiting a Master or Ph.D.&nbsp;student to join our lab! <a href="./news/2026/06-14-grad-recruit/index.html">See more information here</a>.</p>
 </div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
@@ -147,7 +147,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="page-header">
 <div class="header-text">
 <div class="header-title">
-<p>CONTACT</p>
+<p>Contact</p>
 </div>
 <div class="header-subtitle">
 <p>Get in touch with the CALM Lab.</p>
@@ -163,7 +163,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="dr.-jason-s.-tsukahara-ph.d." class="level3">
 <h3 data-anchor-id="dr.-jason-s.-tsukahara-ph.d.">Dr.&nbsp;Jason S. Tsukahara, Ph.D.</h3>
-<div style="color: var(--color-secondary); font-size: 1.25rem; font-weight: 700; margin-top: -.5rem;">
+<div class="card-kicker">
 <p>Principal Investigator</p>
 </div>
 <p><strong>Email</strong>: tsukaharaj@uncw.edu <a onclick="copyEmail(this); return false;" data-copy="tsukaharaj@uncw.edu" title="Copy email" class="copy-email-link"><i class="bi bi-copy"></i></a></p>
@@ -180,7 +180,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="contact-the-lab" class="level3">
 <h3 data-anchor-id="contact-the-lab">Contact the Lab</h3>
-<div style="color: var(--color-secondary); font-size: 1.25rem; font-weight: 700; margin-top: -.5rem;">
+<div class="card-kicker">
 <p>General Inquiries</p>
 </div>
 <p><strong>Email</strong>: calmlab@uncw.edu <a onclick="copyEmail(this); return false;" data-copy="calmlab@uncw.edu" title="Copy email" class="copy-email-link"><i class="bi bi-copy"></i></a></p>
@@ -201,7 +201,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="join-the-lab" class="level3">
 <h3 data-anchor-id="join-the-lab">Join the Lab</h3>
-<div style="color: var(--color-secondary); font-size: 1.25rem; font-weight: 700; margin-top: -.5rem;">
+<div class="card-kicker">
 <p>Interested in joining the CALM Lab?</p>
 </div>
 <div style="margin-bottom: 2rem;">
@@ -224,7 +224,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="follow-us" class="level3">
 <h3 data-anchor-id="follow-us">Follow Us</h3>
-<div style="color: var(--color-secondary); font-size: 1.25rem; font-weight: 700; margin-top: -.5rem;">
+<div class="card-kicker">
 <p>The CALM Lab is on Bluesky!</p>
 </div>
 <div style="margin-bottom: 2rem;">
@@ -344,6 +344,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         group.style.display = hasVisibleEntries ? "" : "none";
       });
+      list.dispatchEvent(new Event("listing-filter-change", { bubbles: true }));
     }
 
     buttons.forEach((button) => {
@@ -397,59 +398,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (!row || !fill || !prevBtn || !nextBtn) return;
 
-      const cards = Array.from(row.children);
-      if (cards.length === 0) return;
-
-      let activeIdx = 0;
-
-      function scrollToCard(idx) {
-        const target = cards[idx];
-        if (!target) return;
-        const padLeft = parseFloat(getComputedStyle(row).paddingLeft) || 0;
-        row.scrollTo({
-          left: target.offsetLeft - padLeft,
-          behavior: 'smooth',
-        });
+      function visibleCards() {
+        return Array.from(row.children).filter((card) => getComputedStyle(card).display !== 'none');
       }
 
       function update() {
+        const cards = visibleCards();
         const padLeft = parseFloat(getComputedStyle(row).paddingLeft) || 0;
-        const anchor = row.scrollLeft + padLeft;
-
-        let bestIdx = 0;
-        let bestDist = Infinity;
-        cards.forEach((card, i) => {
-          const dist = Math.abs(card.offsetLeft - anchor);
-          if (dist < bestDist) {
-            bestDist = dist;
-            bestIdx = i;
-          }
-        });
-
-        activeIdx = bestIdx;
-
-        const max = row.scrollWidth - row.clientWidth;
+        const max = Math.max(0, row.scrollWidth - row.clientWidth);
+        const lastCard = cards[cards.length - 1];
+        const end = lastCard ? Math.min(max, Math.max(0, lastCard.offsetLeft - padLeft)) : 0;
         const ratio = max > 0 ? Math.min(1, Math.max(0, row.scrollLeft / max)) : 0;
         const pct = Math.max(4, ratio * 100);
         fill.style.width = pct + '%';
 
-        prevBtn.disabled = activeIdx === 0;
-        nextBtn.disabled = activeIdx >= cards.length - 1;
+        prevBtn.disabled = cards.length === 0 || row.scrollLeft <= 1;
+        nextBtn.disabled = cards.length === 0 || row.scrollLeft >= end - 1;
       }
 
       function getStep() {
-  // Scroll by one card width + gap, so each click reveals one new card
-  const card = cards[0];
-  const gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 0;
-  return (card?.offsetWidth || 360) + gap;
-}
+        const card = visibleCards()[0];
+        const gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 0;
+        return (card?.offsetWidth || 0) + gap;
+      }
 
-  prevBtn.addEventListener('click', () => {
-    row.scrollBy({ left: -getStep(), behavior: 'smooth' });
-  });
-  nextBtn.addEventListener('click', () => {
-    row.scrollBy({ left: getStep(), behavior: 'smooth' });
-  });
+      prevBtn.addEventListener('click', () => {
+        row.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        row.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
 
       track.addEventListener('click', (e) => {
         const rect = track.getBoundingClientRect();
@@ -465,6 +443,10 @@ document.addEventListener("DOMContentLoaded", function () {
           update();
           scrollRaf = null;
         });
+      });
+      root.addEventListener('listing-filter-change', () => {
+        row.scrollLeft = 0;
+        update();
       });
       window.addEventListener('resize', update);
 

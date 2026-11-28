@@ -42,22 +42,10 @@ listing:
 page-layout: full
 ---
 
-::: {.page-header}
-
-::: {.header-text}
-::: {.header-title}
-RESEARCH
-:::
-
-::: {.header-subtitle}
-Research areas and ongoing lines of work in the CALM Lab.
-:::
-:::
-
-:::
+{{< page-header "Research areas and ongoing lines of work in the CALM Lab." >}}
 
 :::::::::::: {.grid-3 .section-shell}
-::::: {.card .card-interactive .quick-card .is-blue}
+::::: {.card-interactive .quick-card .is-blue}
 <a href="#cognitive-section">
 
 ### Individual Differences
@@ -67,7 +55,7 @@ How do differences in the ability to control attention relate to cognition and w
 </a>
 :::::
 
-::::: {.card .card-interactive .quick-card .is-yellow}
+::::: {.card-interactive .quick-card .is-yellow}
 <a href="#brain-section">
 
 ### Neural Mechanisms
@@ -78,7 +66,7 @@ What are the neural mechanisms underlying the ability to control attention?
 
 :::::
 
-::::: {.card .card-interactive .quick-card .is-green}
+::::: {.card-interactive .quick-card .is-green}
 <a href="#mindfulness-section">
 
 ### Mindfulness
@@ -95,7 +83,7 @@ How can mindfulness-related practice enhance our ability to pay attention, and h
 
 # Individual Differences {#cognitive-section}
 
-::: {style="text-align: center; color: var(--color-secondary); font-size: 1.3rem; font-weight: 700;"}
+::: {.section-question}
 How do differences in the ability to control attention relate to cognition and well-being?
 :::
 
@@ -133,7 +121,7 @@ The ability to **sustain the control of attention over time** is a critical aspe
 
 # Neural Mechanisms {#brain-section}
 
-::: {style="text-align: center; color: var(--color-secondary); font-size: 1.3rem; font-weight: 700;"}
+::: {.section-question}
 What are the neural mechanisms underlying the ability to control attention?
 :::
 
@@ -160,7 +148,7 @@ A key focus of our research in this area is how the locus coeruleus-norepinephri
 
 # Mindfulness {#mindfulness-section}
 
-::: {style="text-align: center; color: var(--color-secondary); font-size: 1.3rem; font-weight: 700;"}
+::: {.section-question}
 How can mindfulness-related practice enhance our ability to pay attention, and how can that, in turn, improve our well-being and quality of life?
 :::
 

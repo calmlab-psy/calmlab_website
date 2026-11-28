@@ -182,7 +182,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
-  <div id="quarto-announcement" data-announcement-id="820a628a484c61bff9a21f0c22565c0d" class="alert alert-primary hidden"><div class="quarto-announcement-content">
+  <div id="quarto-announcement" data-announcement-id="3c5f6910ef8a462e0cc6ef555dfa4b7c" class="alert alert-primary hidden"><div class="quarto-announcement-content">
 <p><strong>Announcement</strong> - We are recruiting a Master or Ph.D.&nbsp;student to join our lab! <a href="./news/2026/06-14-grad-recruit/index.html">See more information here</a>.</p>
 </div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
@@ -216,7 +216,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="page-header">
 <div class="header-text">
 <div class="header-title">
-<p>RESEARCH</p>
+<p>Research</p>
 </div>
 <div class="header-subtitle">
 <p>Research areas and ongoing lines of work in the CALM Lab.</p>
@@ -224,7 +224,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="grid-3 section-shell">
-<div class="card card-interactive quick-card is-blue">
+<div class="card-interactive quick-card is-blue">
 <p><a href="#cognitive-section"></a></p><a href="#cognitive-section">
 </a><section id="individual-differences" class="level3"><a href="#cognitive-section">
 <h3 data-anchor-id="individual-differences">Individual Differences</h3>
@@ -232,7 +232,7 @@ ul.task-list li input[type="checkbox"] {
 </a><p><a href="#cognitive-section"></a></p>
 </section>
 </div>
-<div class="card card-interactive quick-card is-yellow">
+<div class="card-interactive quick-card is-yellow">
 <p><a href="#brain-section"></a></p><a href="#brain-section">
 </a><section id="neural-mechanisms" class="level3"><a href="#brain-section">
 <h3 data-anchor-id="neural-mechanisms">Neural Mechanisms</h3>
@@ -240,7 +240,7 @@ ul.task-list li input[type="checkbox"] {
 </a><p><a href="#brain-section"></a></p>
 </section>
 </div>
-<div class="card card-interactive quick-card is-green">
+<div class="card-interactive quick-card is-green">
 <p><a href="#mindfulness-section"></a></p><a href="#mindfulness-section">
 </a><section id="mindfulness" class="level3"><a href="#mindfulness-section">
 <h3 data-anchor-id="mindfulness">Mindfulness</h3>
@@ -252,7 +252,7 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 <section id="cognitive-section" class="level1">
 <h1>Individual Differences</h1>
-<div style="text-align: center; color: var(--color-secondary); font-size: 1.3rem; font-weight: 700;">
+<div class="section-question">
 <p>How do differences in the ability to control attention relate to cognition and well-being?</p>
 </div>
 <div class="profile-section-card">
@@ -882,7 +882,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="brain-section" class="level1">
 <h1>Neural Mechanisms</h1>
-<div style="text-align: center; color: var(--color-secondary); font-size: 1.3rem; font-weight: 700;">
+<div class="section-question">
 <p>What are the neural mechanisms underlying the ability to control attention?</p>
 </div>
 <div class="profile-section-card">
@@ -1200,7 +1200,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="mindfulness-section" class="level1">
 <h1>Mindfulness</h1>
-<div style="text-align: center; color: var(--color-secondary); font-size: 1.3rem; font-weight: 700;">
+<div class="section-question">
 <p>How can mindfulness-related practice enhance our ability to pay attention, and how can that, in turn, improve our well-being and quality of life?</p>
 </div>
 <div class="profile-section-card">
@@ -1352,6 +1352,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         group.style.display = hasVisibleEntries ? "" : "none";
       });
+      list.dispatchEvent(new Event("listing-filter-change", { bubbles: true }));
     }
 
     buttons.forEach((button) => {
@@ -1405,59 +1406,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (!row || !fill || !prevBtn || !nextBtn) return;
 
-      const cards = Array.from(row.children);
-      if (cards.length === 0) return;
-
-      let activeIdx = 0;
-
-      function scrollToCard(idx) {
-        const target = cards[idx];
-        if (!target) return;
-        const padLeft = parseFloat(getComputedStyle(row).paddingLeft) || 0;
-        row.scrollTo({
-          left: target.offsetLeft - padLeft,
-          behavior: 'smooth',
-        });
+      function visibleCards() {
+        return Array.from(row.children).filter((card) => getComputedStyle(card).display !== 'none');
       }
 
       function update() {
+        const cards = visibleCards();
         const padLeft = parseFloat(getComputedStyle(row).paddingLeft) || 0;
-        const anchor = row.scrollLeft + padLeft;
-
-        let bestIdx = 0;
-        let bestDist = Infinity;
-        cards.forEach((card, i) => {
-          const dist = Math.abs(card.offsetLeft - anchor);
-          if (dist < bestDist) {
-            bestDist = dist;
-            bestIdx = i;
-          }
-        });
-
-        activeIdx = bestIdx;
-
-        const max = row.scrollWidth - row.clientWidth;
+        const max = Math.max(0, row.scrollWidth - row.clientWidth);
+        const lastCard = cards[cards.length - 1];
+        const end = lastCard ? Math.min(max, Math.max(0, lastCard.offsetLeft - padLeft)) : 0;
         const ratio = max > 0 ? Math.min(1, Math.max(0, row.scrollLeft / max)) : 0;
         const pct = Math.max(4, ratio * 100);
         fill.style.width = pct + '%';
 
-        prevBtn.disabled = activeIdx === 0;
-        nextBtn.disabled = activeIdx >= cards.length - 1;
+        prevBtn.disabled = cards.length === 0 || row.scrollLeft <= 1;
+        nextBtn.disabled = cards.length === 0 || row.scrollLeft >= end - 1;
       }
 
       function getStep() {
-  // Scroll by one card width + gap, so each click reveals one new card
-  const card = cards[0];
-  const gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 0;
-  return (card?.offsetWidth || 360) + gap;
-}
+        const card = visibleCards()[0];
+        const gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 0;
+        return (card?.offsetWidth || 0) + gap;
+      }
 
-  prevBtn.addEventListener('click', () => {
-    row.scrollBy({ left: -getStep(), behavior: 'smooth' });
-  });
-  nextBtn.addEventListener('click', () => {
-    row.scrollBy({ left: getStep(), behavior: 'smooth' });
-  });
+      prevBtn.addEventListener('click', () => {
+        row.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        row.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
 
       track.addEventListener('click', (e) => {
         const rect = track.getBoundingClientRect();
@@ -1473,6 +1451,10 @@ document.addEventListener("DOMContentLoaded", function () {
           update();
           scrollRaf = null;
         });
+      });
+      root.addEventListener('listing-filter-change', () => {
+        row.scrollLeft = 0;
+        update();
       });
       window.addEventListener('resize', update);
 

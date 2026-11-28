@@ -5,7 +5,6 @@ categories: Cognitive Tasks
 description: Download attention control tasks developed and used by the CALM LAB and collaborators.
 
 order: 1
-image: image.png
 
 link: ""
 
@@ -21,84 +20,44 @@ For any questions about downloading, administering, or scoring the tasks feel fr
 
 :::::::::::: {.grid-2 .section-shell}
 
-::::: {.card .quick-card .is-blue}
+::::: {.quick-card .is-blue}
 
 ### Antisaccade
 
 Available in E-Prime and PsychoPy.
 
-<div class="download-buttons" style="justify-content: left; margin-top: .5rem; margin-bottom: 0;">
-<a href="" class="download-btn download-btn-pdf">
-    <span class="download-btn-icon"><i class="bi bi-play-btn"></i></span>
-    <span class="download-btn-label">Demo</span>
-</a>
-
-<a href="" class="download-btn download-btn-code">
-    <span class="download-btn-icon"><i class="bi bi-download"></i></span>
-    <span class="download-btn-label">Download</span>
-</a>
-</div>
+{{< resource-buttons demo="" download="" layout="compact" >}}
 :::::
 
-::::: {.card .quick-card .is-blue}
+::::: {.quick-card .is-blue}
 
 ### Selective Visual Arrays
 
 Available in E-Prime and PsychoPy.
 
-<div class="download-buttons" style="justify-content: left; margin-top: .5rem; margin-bottom: 0;">
-<a href="" class="download-btn download-btn-pdf">
-    <span class="download-btn-icon"><i class="bi bi-play-btn"></i></span>
-    <span class="download-btn-label">Demo</span>
-</a>
-
-<a href="" class="download-btn download-btn-code">
-    <span class="download-btn-icon"><i class="bi bi-download"></i></span>
-    <span class="download-btn-label">Download</span>
-</a>
-</div>
+{{< resource-buttons demo="" download="" layout="compact" >}}
 :::::
 
 ::::::::::::
 
 :::::::::::: {.grid-2 .section-shell}
 
-::::: {.card .quick-card .is-blue}
+::::: {.quick-card .is-blue}
 
 ### Stroop Adaptive Response Deadline
 
 Available in E-Prime and PsychoPy.
 
-<div class="download-buttons" style="justify-content: left; margin-top: .5rem; margin-bottom: 0;">
-<a href="" class="download-btn download-btn-pdf">
-    <span class="download-btn-icon"><i class="bi bi-play-btn"></i></span>
-    <span class="download-btn-label">Demo</span>
-</a>
-
-<a href="" class="download-btn download-btn-code">
-    <span class="download-btn-icon"><i class="bi bi-download"></i></span>
-    <span class="download-btn-label">Download</span>
-</a>
-</div>
+{{< resource-buttons demo="" download="" layout="compact" >}}
 :::::
 
-::::: {.card .quick-card .is-blue}
+::::: {.quick-card .is-blue}
 
 ### Sustained Attention to Cue Task
 
 Available in E-Prime and PsychoPy.
 
-<div class="download-buttons" style="justify-content: left; margin-top: .5rem; margin-bottom: 0;">
-<a href="" class="download-btn download-btn-pdf">
-    <span class="download-btn-icon"><i class="bi bi-play-btn"></i></span>
-    <span class="download-btn-label">Demo</span>
-</a>
-
-<a href="" class="download-btn download-btn-code">
-    <span class="download-btn-icon"><i class="bi bi-download"></i></span>
-    <span class="download-btn-label">Download</span>
-</a>
-</div>
+{{< resource-buttons demo="" download="" layout="compact" >}}
 :::::
 
 ::::::::::::
@@ -111,61 +70,31 @@ For any questions about downloading, administering, or scoring the tasks contact
 
 :::::::::::: {.grid-3 .section-shell}
 
-::::: {.card .quick-card .is-blue}
+::::: {.quick-card .is-blue}
 
 ### Squared Stroop
 
 Available in E-Prime, PsychoPy, and Inquisit.
 
-<div class="download-buttons" style="justify-content: left; margin-top: .5rem; margin-bottom: 0;">
-<a href="" class="download-btn download-btn-pdf">
-    <span class="download-btn-icon"><i class="bi bi-play-btn"></i></span>
-    <span class="download-btn-label">Demo</span>
-</a>
-
-<a href="" class="download-btn download-btn-code">
-    <span class="download-btn-icon"><i class="bi bi-download"></i></span>
-    <span class="download-btn-label">Download</span>
-</a>
-</div>
+{{< resource-buttons demo="" download="" layout="compact" >}}
 :::::
 
-::::: {.card .quick-card .is-blue}
+::::: {.quick-card .is-blue}
 
 ### Squared Flanker
 
 Available in E-Prime, PsychoPy, and Inquisit.
 
-<div class="download-buttons" style="justify-content: left; margin-top: .5rem; margin-bottom: 0;">
-<a href="" class="download-btn download-btn-pdf">
-    <span class="download-btn-icon"><i class="bi bi-play-btn"></i></span>
-    <span class="download-btn-label">Demo</span>
-</a>
-
-<a href="" class="download-btn download-btn-code">
-    <span class="download-btn-icon"><i class="bi bi-download"></i></span>
-    <span class="download-btn-label">Download</span>
-</a>
-</div>
+{{< resource-buttons demo="" download="" layout="compact" >}}
 :::::
 
-::::: {.card .quick-card .is-blue}
+::::: {.quick-card .is-blue}
 
 ### Squared Simon
 
 Available in E-Prime, PsychoPy, and Inquisit.
 
-<div class="download-buttons" style="justify-content: left; margin-top: .5rem; margin-bottom: 0;">
-<a href="" class="download-btn download-btn-pdf">
-    <span class="download-btn-icon"><i class="bi bi-play-btn"></i></span>
-    <span class="download-btn-label">Demo</span>
-</a>
-
-<a href="" class="download-btn download-btn-code">
-    <span class="download-btn-icon"><i class="bi bi-download"></i></span>
-    <span class="download-btn-label">Download</span>
-</a>
-</div>
+{{< resource-buttons demo="" download="" layout="compact" >}}
 :::::
 
 ::::::::::::

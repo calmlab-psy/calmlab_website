@@ -1,0 +1,5 @@
+title: Resource Buttons
+version: 1.0.0
+contributes:
+  shortcodes:
+    - resource-buttons.lua

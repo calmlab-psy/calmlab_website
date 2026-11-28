@@ -14,16 +14,4 @@ listing:
 page-layout: full
 ---
 
-::: {.page-header}
-
-::: {.header-text}
-::: {.header-title}
-NEWS
-:::
-
-::: {.header-subtitle}
-Updates and announcements from the CALM Lab.
-:::
-:::
-
-:::
+{{< page-header "Updates and announcements from the CALM Lab." >}}

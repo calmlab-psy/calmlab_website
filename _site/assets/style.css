@@ -30,6 +30,7 @@
   --radius-xl: 22px;
   --radius-pill: 999px;
 
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
   --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.06);
   --shadow-lift: 0 10px 26px rgba(0, 0, 0, 0.10);
 
@@ -295,6 +296,13 @@ h1#mindfulness-section {
   color: var(--color-text);
 }
 
+.section-question {
+  text-align: center;
+  color: var(--color-secondary);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
 .section-header {
   display: flex;
   align-items: flex-start;
@@ -311,11 +319,12 @@ h1#mindfulness-section {
    Card System
    ========================= */
 
-.card {
+.card,
+.quick-card {
   background: var(--color-white);
   border: 1px solid var(--color-white-border);
   border-radius: var(--radius-md);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .card-lg  { border-radius: var(--radius-lg); }
@@ -342,6 +351,13 @@ h1#mindfulness-section {
 
 .card-title { margin-top: 0; color: var(--color-text); }
 .card-text  { line-height: 1.65; color: var(--color-text); }
+
+.card-kicker {
+  color: var(--color-secondary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: -0.5rem;
+}
 
 .card-meta {
   display: flex;
@@ -475,16 +491,12 @@ h1#mindfulness-section {
 
 .is-blue.card-interactive:hover { border: 1px solid var(--color-blue); }
 
-.is-yellow .icon-badge,
 .icon-badge-yellow { background: var(--color-secondary-highlight); }
 
 .is-yellow h3 { color: var(--color-yellow) !important; }
 .is-yellow .link-cta { color: var(--color-yellow) !important; }
 
-.is-yellow .icon-badge i,
 .icon-badge-yellow i { color: var(--color-secondary); }
-
-.is-yellow.card-interactive:hover { border: 1px solid var(--color-secondary); }
 
 .is-yellow .icon-badge,
 .icon-badge-red { background: var(--color-yellow-highlight); }
@@ -635,6 +647,7 @@ h1#mindfulness-section {
   letter-spacing: 0.06em;
   color: var(--color-primary);
   word-break: break-word;
+  text-transform: uppercase;
 }
 
 .hero-subtitle,
@@ -708,8 +721,13 @@ h1#mindfulness-section {
    ========================= */
 
 .quick-card {
+  position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  color: var(--bs-body-color);
+  word-wrap: break-word;
+  background-clip: border-box;
   padding: 1.5rem;
 }
 
@@ -762,7 +780,7 @@ h1#mindfulness-section {
 
 .listing-card {
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .listing-card-link {
@@ -1448,7 +1466,7 @@ h1#mindfulness-section {
   background: var(--color-white);
   border: 1px solid var(--color-white-border);
   border-radius: var(--radius-md);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
   transition: transform var(--transition-fast);
 }
 
@@ -1503,7 +1521,7 @@ h1#mindfulness-section {
   background: var(--color-white);
   border: 1px solid var(--color-white-border);
   border-radius: var(--radius-md);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .ra-grid {
@@ -1608,7 +1626,7 @@ h1#mindfulness-section {
   margin: 0 0 1.5rem 0;
   border: 1px solid var(--color-white-border);
   border-radius: var(--radius-lg);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .profile-page .about-contents,
@@ -1733,7 +1751,7 @@ h1#mindfulness-section {
   border: 1px solid var(--color-white-border);
   border-radius: var(--radius-md);
   background: var(--color-white);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .profile-meta-card h3 {
@@ -1793,7 +1811,7 @@ h1#mindfulness-section {
   border: 1px solid var(--color-white-border);
   border-radius: var(--radius-md);
   background: var(--color-white);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .profile-section-card-alt {
@@ -2324,6 +2342,11 @@ h1#mindfulness-section {
   gap: 0.7rem;
   justify-content: center;
   margin: 1.5rem 0;
+}
+
+.download-buttons-compact {
+  justify-content: left;
+  margin: 0.5rem 0 0;
 }
 
 .download-btn {

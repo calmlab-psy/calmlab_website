@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
           const show = filter === "all" || categories.includes(filter);
           card.style.display = show ? "" : "none";
         });
+        listing.dispatchEvent(new Event("listing-filter-change", { bubbles: true }));
       });
     });
   });

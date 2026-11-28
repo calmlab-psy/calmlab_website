@@ -58,7 +58,7 @@ Our research in the CALM Lab is organized around three interconnected areas that
 :::
 
 :::::::::::: {.grid-3 .section-shell}
-::::: {.card .card-interactive .quick-card .is-blue}
+::::: {.card-interactive .quick-card .is-blue}
 <a href="/research.qmd#cognitive-section">
 
 ### Individual Differences
@@ -68,7 +68,7 @@ People differ in their ability to pay attention, and those differences are a fun
 [Learn More →]{.link-cta}</a>
 :::::
 
-::::: {.card .card-interactive .quick-card .is-yellow}
+::::: {.card-interactive .quick-card .is-yellow}
 <a href="/research.qmd#brain-section">
 
 ### Neural Mechanisms
@@ -79,7 +79,7 @@ A key focus of our research in this area is how the locus coeruleus-norepinephri
 
 :::::
 
-::::: {.card .card-interactive .quick-card .is-green}
+::::: {.card-interactive .quick-card .is-green}
 <a href="/research.qmd#mindfulness-section">
 
 ### Mindfulness
@@ -119,7 +119,7 @@ Contemplative traditions across the world have long emphasized the importance of
 # [Connect]{.section-title}
 
 :::::::::::: {.grid-2 .section-shell}
-::::: {.card .card-interactive .quick-card .is-blue}
+::::: {.card-interactive .quick-card .is-blue}
 <a href="team/index.qmd">
 
 ::: {.icon-badge .icon-badge-sm}
@@ -133,7 +133,7 @@ Meet the researchers and students working in the CALM Lab.
 [Meet the Team →]{.link-cta}</a>
 :::::
 
-::::: {.card .card-interactive .quick-card .is-green}
+::::: {.card-interactive .quick-card .is-green}
 <a href="contact.qmd">
 
 ::: {.icon-badge .icon-badge-sm}

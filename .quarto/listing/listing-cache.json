@@ -19,7 +19,7 @@
     "team/index.qmd": [
       "jason-tsukahara/index.qmd",
       "undergrads",
-      "../news/*/*/index.qmd"
+      "../news/[0-9][0-9][0-9][0-9]/*/index.qmd"
     ],
     "team/jason-tsukahara/index.qmd": [
       "../../publications/2021/pnas-intelligence-lc/index.qmd",

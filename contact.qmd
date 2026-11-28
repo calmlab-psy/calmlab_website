@@ -4,21 +4,7 @@ body-classes: page-title
 page-layout: full
 ---
 
-::: {.page-header}
-
-::: {.header-text}
-
-::: {.header-title}
-CONTACT
-:::
-
-::: {.header-subtitle}
-Get in touch with the CALM Lab.
-:::
-
-:::
-
-:::
+{{< page-header "Get in touch with the CALM Lab." >}}
 
 ::: {.section-shell}
 
@@ -34,7 +20,7 @@ Get in touch with the CALM Lab.
 
 ### Dr. Jason S. Tsukahara, Ph.D.
 
-::: {style="color: var(--color-secondary); font-size: 1.25rem; font-weight: 700; margin-top: -.5rem;"}
+::: {.card-kicker}
 Principal Investigator
 :::
 
@@ -59,7 +45,7 @@ Principal Investigator
 
 ### Contact the Lab
 
-::: {style="color: var(--color-secondary); font-size: 1.25rem; font-weight: 700; margin-top: -.5rem;"}
+::: {.card-kicker}
 General Inquiries
 :::
 
@@ -91,7 +77,7 @@ General Inquiries
 
 ### Join the Lab
 
-::: {style="color: var(--color-secondary); font-size: 1.25rem; font-weight: 700; margin-top: -.5rem;"}
+::: {.card-kicker}
 Interested in joining the CALM Lab?
 :::
 
@@ -125,7 +111,7 @@ Check out our [Research](research.qmd) to learn more about our research, and fee
 
 ### Follow Us
 
-::: {style="color: var(--color-secondary); font-size: 1.25rem; font-weight: 700; margin-top: -.5rem;"}
+::: {.card-kicker}
 The CALM Lab is on Bluesky!
 :::
 

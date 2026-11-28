@@ -4,7 +4,7 @@
     <button class="pill pill-filter active" data-filter="all">All</button>
     <button class="pill pill-filter" data-filter="lab">Lab</button>
     <button class="pill pill-filter" data-filter="team">Team</button>
-    <button class="pill pill-filter" data-filter="paper">Papers</button>
+    <button class="pill pill-filter" data-filter="papers">Papers</button>
   </div>
 
   <div class="listing-scroll-shell">

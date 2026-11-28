@@ -7,6 +7,8 @@ listing:
   contents: "*/index.qmd"
   sort: "order asc"
   template: ../assets/listings/news-listing-grid.ejs.md
+  template-params:
+    showFilters: false
   fields: [title, description, categories, path]
   filter-ui: false
   sort-ui: false
@@ -14,16 +16,4 @@ listing:
     draft: true
 ---
 
-::: {.page-header}
-
-::: {.header-text}
-::: {.header-title}
-RESEARCH TOOLS
-:::
-
-::: {.header-subtitle}
-Cognitive tasks and data analysis tools from the CALM Lab.
-:::
-:::
-
-:::
+{{< page-header "Cognitive tasks and data analysis tools from the CALM Lab." >}}

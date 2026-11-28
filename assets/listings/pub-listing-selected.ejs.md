@@ -6,9 +6,9 @@
 
       <h3 class="publication-title publication-title-profile">
         <% if (item.pdf) { %>
-          <a href="<%- item.path %>"><%= item.title %></a>
+          <a href="<%- item.path %>"><%- item.title %></a>
         <% } else { %>
-          <a href="<%- item.link %>" target="_blank" rel="noopener noreferrer"><%= item.title %></a>
+          <a href="<%- item.link %>" target="_blank" rel="noopener noreferrer"><%- item.title %></a>
         <% } %>
       </h3>
 
@@ -26,7 +26,7 @@
               authorText = authors.slice(0, -1).join(", ") + ", & " + authors[authors.length - 1];
             }
           %>
-          <%= authorText %>
+          <%- authorText %>
         </div>
       <% } %>
 

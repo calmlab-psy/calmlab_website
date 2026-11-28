@@ -10,7 +10,7 @@
       currentYear = itemYear;
   %>
     <div class="publication-year-group">
-      <h2 class="publication-year-heading"><%= currentYear %></h2>
+      <h2 class="publication-year-heading"><%- currentYear %></h2>
     </div>
   <%
     }
@@ -18,22 +18,22 @@
 
   <article
     class="publication-entry card"
-    data-pub-type="<%= item['pub-type'] || '' %>"
-    data-categories="<%= (item.categories || []).join(',') %>"
+    data-pub-type="<%- item['pub-type'] || '' %>"
+    data-categories="<%- (item.categories || []).join(',') %>"
   >
     <div class="publication-content">
 
       <h3 class="publication-title card-title">
         <% if (item.pdf) { %>
-          <a href="<%- item.path %>"><%= item.title %></a>
+          <a href="<%- item.path %>"><%- item.title %></a>
         <% } else { %>
-          <a href="<%- item.link %>" target="_blank" rel="noopener noreferrer"><%= item.title %></a>
+          <a href="<%- item.link %>" target="_blank" rel="noopener noreferrer"><%- item.title %></a>
         <% } %>
       </h3>
 
       <% if (item["pub-authors"] && item["pub-authors"].length) { %>
         <div class="publication-authors card-text">
-          <%= item["pub-authors"].length === 1
+          <%- item["pub-authors"].length === 1
             ? item["pub-authors"][0]
             : item["pub-authors"].length === 2
               ? item["pub-authors"].join(" & ")

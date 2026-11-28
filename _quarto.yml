@@ -16,7 +16,7 @@ website:
 
   announcement:
     dismissable: true
-    content: "**Announcement** - We are recruiting a Master or Ph.D. student to join our lab! [See more information here](news/2026/06-14-grad-recruit/index.qmd)."
+    content: "**Announcement** - We are recruiting a Master or Ph.D. student to join our lab! [See more information here](/news/2026/06-14-grad-recruit/index.qmd)."
     type: primary
     position: below-navbar
 
