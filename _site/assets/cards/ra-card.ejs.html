@@ -156,6 +156,12 @@ ul.task-list li input[type="checkbox"] {
           <p style="margin-top: 0rem;"><b>Class: </b>&lt;%- item.class %&gt;</p>
         &lt;% } %&gt;
 
+        &lt;% if (item.minor) { %&gt;
+
+        &lt;% } else { %&gt;
+          <br>
+        &lt;% } %&gt;
+
         &lt;% if (item.tagline) { %&gt;
           <p>&lt;%- item.tagline %&gt;</p>
         &lt;% } %&gt;

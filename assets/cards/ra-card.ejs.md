@@ -27,6 +27,12 @@
           <p style="margin-top: 0rem;"><b>Class: </b><%- item.class %></p>
         <% } %>
 
+        <% if (item.minor) { %>
+
+        <% } else { %>
+          <br>
+        <% } %>
+
         <% if (item.tagline) { %>
           <p><%- item.tagline %></p>
         <% } %>

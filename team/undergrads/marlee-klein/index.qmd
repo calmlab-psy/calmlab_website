@@ -1,0 +1,14 @@
+---
+pagetitle: Marlee
+name: Marlee Klein
+position: Research Assistant
+tagline: Hello! My name is Marlee Klein, and I'm a junior at UNCW. I am a Psychology major with an interest in Occupational Therapy. I'm eager to contribute to the CALM Lab while exploring my interests in attentional control, its underlying neural mechanisms, and the influence of mindfulness on cognitive functioning. I am excited to gain hands-on research experience and expand my knowledge in these areas. Outside of academics, I enjoy practicing yoga, dancing, and exploring Wilmington with my friends!
+
+image: "marlee-klein.png"
+
+major: Psychology
+minor:
+class: Junior
+
+order: 2
+---
