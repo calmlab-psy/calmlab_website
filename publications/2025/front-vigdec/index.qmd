@@ -22,7 +22,7 @@ categories:
   - measurement
   - sustained-attention
 
-pdf: /publications/2025/venue-title/Schwartzman_et_al_2025_Frontiers_in_Cognition.pdf
+pdf: /publications/2025/front-vigdec/Schwartzman_et_al_2025_Frontiers_in_Cognition.pdf
 data:
 code:
 doi: "10.3389/fcogn.2025.1577053"
