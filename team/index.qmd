@@ -34,7 +34,7 @@ listing:
       draft: true
 ---
 
-{{< page-header "Meat the CALM Lab team." >}}
+{{< page-header "Meet the CALM Lab team." >}}
 
 ::: {#pi}
 :::
